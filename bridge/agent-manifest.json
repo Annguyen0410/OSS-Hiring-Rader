@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "oss_hiring_radar"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

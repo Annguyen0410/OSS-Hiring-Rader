@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "oss_hiring_radar",
+      "front_man": "radar_guide",
+      "aliases": [
+        "oss_hiring_radar",
+        "radar_guide"
+      ],
+      "url": "oss_hiring_radar"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

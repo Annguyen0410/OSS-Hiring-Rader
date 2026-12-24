@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSS Hiring Radar · starter issues at LA and Orange County tech companies</title>
+  <meta name="description" content="An in-browser agent over a snapshot from 21 Dec 2026: 75 Los Angeles and Orange County employers, their public repos, labeled starter issues and a computed 7-day contribution plan. Browsing works without a key.">
+  <meta name="theme-color" content="#0c6b52">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230c6b52'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23f6f2e9' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23f6b24a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="radar-app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="OSS Hiring Radar, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="16" cy="16" r="2.6" fill="#b45309"/>
+          <path d="M16 16 L26.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>OSS Hiring Radar</span>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#assistant">Ask</a>
+        <a href="#explore">Explore</a>
+        <a href="#how">How it works</a>
+        <a href="#limits">Limits</a>
+        <a href="report.html">Full dossier</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">GenHacks 2026 · AI, Agentic Systems, Cybersecurity &amp; Dev Tools</p>
+          <h1 id="hero-heading">Find a starter issue at a tech company near you.</h1>
+          <p class="lede">OSS Hiring Radar maps <strong>75 employers</strong> across Los Angeles and Orange County to their public repos and starter issues. Ask the in-browser agent for a matched shortlist and a 7-day plan, computed from a snapshot dated 21 Dec 2026.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#assistant">Ask the Radar</a>
+            <a class="btn btn-ghost" href="#explore">Browse without a key</a>
+          </div>
+          <p class="hero-note">Free to use. Browsing works without a key. Your AI key stays in your browser.</p>
+        </div>
+        <div class="hero-panel" aria-label="Snapshot at a glance">
+          <p class="panel-label">Snapshot · 21 Dec 2026 · origin Anaheim, CA</p>
+          <dl class="stat-grid">
+            <div><dt>Companies</dt><dd>75</dd></div>
+            <div><dt>Public repos scanned</dt><dd>4,273</dd></div>
+            <div><dt>Labeled starter issues</dt><dd>250</dd></div>
+            <div><dt>Self-serve repos</dt><dd>36</dd></div>
+          </dl>
+          <p class="panel-foot">30 big · 23 mid-size · 22 startups<br>All within a 54-minute free-flow drive of Anaheim</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant section" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <p class="section-kicker">01 · Ask</p>
+        <h2 id="assistant-heading">Ask the Radar</h2>
+        <p class="section-intro">A two-agent network runs in this tab. The guide has six registered site actions to read the snapshot and change the list. The outreach coach has no tools and drafts comments and messages from fixed templates. The assistant is told to name only companies, issues and links that come from tool results.</p>
+        <div class="quick-questions" aria-label="Suggested questions">
+          <button type="button" class="chip" id="quick-q1" data-question="I write Kotlin and Java and live 45 minutes from Anaheim. Which 3 starter issues should I try first?">Kotlin + Java: which 3 starter issues first?</button>
+          <button type="button" class="chip" id="quick-q2" data-question="Show me TypeScript companies within 40 minutes on the page.">Show TypeScript companies within 40 min</button>
+          <button type="button" class="chip" id="quick-q3" data-question="I write Python and want to find a bug myself instead of a labeled issue. Which repos should I look at?">Python repos where I can hunt for a bug</button>
+          <button type="button" class="chip" id="quick-q4" data-question="Write a short GitHub comment to claim a starter issue at Netflix.">Draft a GitHub comment to claim an issue</button>
+        </div>
+        <p class="assistant-note">Your messages and the page data an action reads go to the LLM provider you choose in <strong>AI model settings</strong>. Connect OpenRouter (free models are available) or paste an Otari key. The key stays in this browser and is sent only to that provider.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse the matches below.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore" class="section explore" aria-labelledby="explore-heading">
+      <div class="wrap">
+        <p class="section-kicker">02 · Explore</p>
+        <h2 id="explore-heading">Browse the snapshot without a key</h2>
+        <p class="section-intro">These controls call the same functions as the agent's <code>website_show_matches</code> action. Ask the agent to "show TypeScript companies within 40 minutes on the page" and watch this directory change.</p>
+
+        <form id="filter-form" class="filters" novalidate>
+          <div class="filter-field">
+            <label for="filter-stack">Stack</label>
+            <select id="filter-stack">
+              <option value="">Any stack</option>
+              <option value="Python">Python</option>
+              <option value="TypeScript">TypeScript</option>
+              <option value="Java">Java</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="C++">C++</option>
+              <option value="C#">C#</option>
+              <option value="Kotlin">Kotlin</option>
+              <option value="Go">Go</option>
+              <option value="C">C</option>
+              <option value="Swift">Swift</option>
+              <option value="Ruby">Ruby</option>
+              <option value="Rust">Rust</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-drive">Max drive, min (90 = any)</label>
+            <input id="filter-drive" type="number" min="10" max="90" step="5" value="90" inputmode="numeric">
+          </div>
+          <div class="filter-field">
+            <label for="filter-tier">Company size</label>
+            <select id="filter-tier">
+              <option value="">Any size</option>
+              <option value="big">Big company</option>
+              <option value="mid">Mid-size company</option>
+              <option value="startup">Startup / small</option>
+            </select>
+          </div>
+          <div class="filter-check">
+            <input id="filter-starter" type="checkbox">
+            <label class="check-label" for="filter-starter">Only companies with labeled starter issues</label>
+          </div>
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary" id="filter-apply">Show matches</button>
+            <button type="button" class="btn btn-ghost" id="filter-reset">Reset</button>
+          </div>
+        </form>
+        <p id="filter-error" class="filter-error" role="alert"></p>
+
+        <div class="results-head">
+          <p id="match-summary" class="match-summary" role="status">Loading matches…</p>
+          <dl class="result-counts">
+            <div><dt>Companies</dt><dd id="match-count">–</dd></div>
+            <div><dt>Starter issues</dt><dd id="issue-count">–</dd></div>
+          </dl>
+        </div>
+
+        <div id="match-list" class="match-list"></div>
+
+        <div class="issues">
+          <h3>Labeled starter issues for this filter</h3>
+          <p class="hint">Snapshot from 21 Dec 2026. Open the link and check that the issue is still open and unassigned before you comment.</p>
+          <ul id="issue-list" class="issue-list"></ul>
+        </div>
+
+        <p class="source-note">Snapshot: 21 Dec 2026 · 75 companies · 80 GitHub orgs · 4,273 public repos scanned · 250 starter issues · 36 self-serve repos. Drive minutes are free-flow OSRM estimates from Anaheim, CA; peak minutes are about 1.4 times longer. <a href="report.html">Read the full research dossier (Tiếng Việt)</a>.</p>
+      </div>
+    </section>
+
+    <section id="how" class="section how" aria-labelledby="how-heading">
+      <div class="wrap">
+        <p class="section-kicker">03 · How it works</p>
+        <h2 id="how-heading">A small agent network, fully in your browser</h2>
+        <div class="how-grid">
+          <article class="how-card">
+            <span class="how-step">1</span>
+            <h3>One dated snapshot</h3>
+            <p>The snapshot joins public GitHub data (repos, labels, issue freshness) with drive-time estimates from Anaheim. It is bundled as JSON, so the page and the agent read the same data with no network calls.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-step">2</span>
+            <h3>Six typed site actions</h3>
+            <p>The model can call only these functions, and every argument is checked against a schema. The 7-day plan is computed in code. A refusal comes back as a plain reason the assistant has to repeat.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-step">3</span>
+            <h3>Runs on your key, in your tab</h3>
+            <p>The agent runtime is the reference browser runtime of the Open Agentic Web spec (Apache-2.0). It follows plain function calling to the OpenAI-compatible provider you choose. Your key lives in this browser only.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="action-table">
+            <caption>Agent tools, called as website_&lt;name&gt;</caption>
+            <thead>
+              <tr><th scope="col">Action</th><th scope="col">Kind</th><th scope="col">What it returns</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>get_radar_overview</code></td><td>read</td><td>Counts, the ranked top-10 shortlist, valid stacks and snapshot limits.</td></tr>
+              <tr><td><code>search_companies</code></td><td>read</td><td>Companies matching stack, drive time, size and starter-issue count, best fit first.</td></tr>
+              <tr><td><code>list_starter_issues</code></td><td>read</td><td>Labeled starter issues with links, language, labels, comments and update age.</td></tr>
+              <tr><td><code>find_self_serve_repos</code></td><td>read</td><td>Small, active repos where you can find a bug yourself, with issue links.</td></tr>
+              <tr><td><code>get_week_plan</code></td><td>read</td><td>A computed 7-day plan: 2–3 companies, a primary issue or repo, a backup, daily steps.</td></tr>
+              <tr><td><code>show_matches</code></td><td>write</td><td>Filters the visible directory and issue list on this page, then returns what changed. Undoable with the form.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="agents-note">
+          <h3>Two agents, two jobs</h3>
+          <p><strong>radar_guide</strong> is the front agent. It owns the six tools, asks for missing details and explains trade-offs. <strong>outreach_coach</strong> has no tools: it turns facts the guide passes to it into a specific GitHub comment, bug report, pull request description or recruiter note, under rules such as "contribute first, ask about jobs later".</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits" class="section limits" aria-labelledby="limits-heading">
+      <div class="wrap">
+        <p class="section-kicker">04 · Limits</p>
+        <h2 id="limits-heading">What the Radar cannot do</h2>
+        <p class="limits-intro">These limits apply to every answer.</p>
+        <div class="limits-grid">
+          <ul>
+            <li><strong>It is a snapshot from 21 Dec 2026.</strong> Issues and repos change daily. Check the GitHub link before you comment or claim work.</li>
+            <li><strong>Open source is not a hiring pipeline.</strong> A merged pull request shows your work in public. It does not guarantee an interview or a job. Never ask for a job inside a repo.</li>
+            <li><strong>Drive times are estimates.</strong> Free-flow OSRM minutes from Anaheim, CA; peak values are about 1.4 times longer. Confirm with a maps app at commute time.</li>
+          </ul>
+          <ul>
+            <li><strong>It cannot apply, send or post.</strong> No job applications, emails, GitHub comments, issues or pull requests. It drafts text; you send it yourself.</li>
+            <li><strong>It covers 75 surveyed employers</strong> with public GitHub orgs within about 54 minutes of Anaheim. Not every employer in the region, and not every team inside each company.</li>
+            <li><strong>No accounts and no tracking.</strong> There is no backend: the page is static files. The only network requests are the chat messages and tool results sent to your LLM provider when you chat.</li>
+          </ul>
+        </div>
+        <p class="limits-foot">Want the raw research behind the snapshot? <a href="report.html">Open the full dossier (Tiếng Việt)</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>OSS Hiring Radar · built for GenHacks 2026 (AI, Agentic Systems, Cybersecurity &amp; Dev Tools track) · snapshot 21 Dec 2026 · data from public GitHub and OSRM estimates · page code MIT, agent runtime Apache-2.0.</p>
+      <div class="footer-links">
+        <a href="#assistant">Ask</a>
+        <a href="#explore">Explore</a>
+        <a href="report.html">Full dossier</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

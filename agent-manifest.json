@@ -1,0 +1,82 @@
+{
+  "brand": "OSS Hiring Radar Assistant",
+  "networks": [
+    {
+      "name": "oss_hiring_radar",
+      "front_man": "radar_guide",
+      "hocon": "./oss_hiring_radar.network.json",
+      "description": "Ask which Los Angeles and Orange County employers fit your stack and drive time, what to contribute, and how to plan your week.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "I write Kotlin and Java and live 45 minutes from Anaheim. Which 3 starter issues should I try first?",
+        "Show me TypeScript companies within 40 minutes on the page.",
+        "I write Python, live 30 minutes from Anaheim and have 5 hours this week. Build me a 7-day plan.",
+        "Find me a small, active repo near Anaheim where I can hunt for a bug myself.",
+        "Write a short GitHub comment to claim a starter issue at Netflix.",
+        "Can you apply to Netflix for me and send my resume?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "oss_hiring_radar",
+    "front_man": "radar_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0c6b52"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "oss_hiring_radar",
+        "front_man": "radar_guide",
+        "aliases": [
+          "oss_hiring_radar",
+          "radar_guide"
+        ],
+        "url": "oss_hiring_radar"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_radar_overview",
+      "search_companies",
+      "list_starter_issues",
+      "find_self_serve_repos",
+      "get_week_plan",
+      "show_matches"
+    ]
+  }
+}

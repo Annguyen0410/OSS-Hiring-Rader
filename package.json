@@ -1,0 +1,13 @@
+{
+  "name": "oss-hiring-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "In-browser agent network that turns an OSS employer snapshot into a matched shortlist and a 7-day contribution plan.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "data": "python scripts/build_data_module.py",
+    "serve": "node serve.mjs"
+  },
+  "license": "MIT"
+}
