@@ -6,8 +6,8 @@ OSS Hiring Radar is an in-browser agent over a snapshot of **75 Los Angeles and 
 
 Built for **GenHacks 2026**, track: **AI, Agentic Systems, Cybersecurity, and Dev Tools**.
 
-- **Live demo:** add your deployed URL here after publishing (see [SUBMISSION.md](SUBMISSION.md))
-- **Demo video:** add your video URL after recording (script in [SUBMISSION.md](SUBMISSION.md))
+- **Live demo:** [https://annguyen0410.github.io/OSS-Hiring-Rader/](https://annguyen0410.github.io/OSS-Hiring-Rader/)
+- **Demo video:** [https://youtu.be/bVenTXykcQ8](https://youtu.be/bVenTXykcQ8)
 - **Full research dossier (Tiếng Việt):** [report.html](report.html)
 - **Cost to run:** $0. Static hosting is free and browsing needs no API key. Chat uses the visitor's own LLM key: Google AI Studio (default, free tier) is tested; the settings panel also lists Groq (free tier), OpenRouter (free models), Otari, OpenAI and Anthropic.
 

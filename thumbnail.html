@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Source for thumbnail.png (1500x1000, 3:2) for the Devpost project overview.
+     Regenerate: chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1500,1000 --screenshot=thumbnail.png thumbnail.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 1500px; height: 1000px; overflow: hidden; background: #f6f2e9; }
+  .stage {
+    position: relative; width: 1500px; height: 1000px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  .ticks { position: absolute; left: 0; top: 0; width: 1500px; height: 1000px; }
+  .mark { width: 232px; height: 232px; color: #0c6b52; display: block; }
+  .word {
+    margin-top: 54px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700; font-size: 138px; line-height: 1; letter-spacing: -0.022em;
+    color: #13231d; white-space: nowrap;
+  }
+  .rule { width: 68px; height: 5px; background: #0c6b52; margin-top: 46px; border-radius: 3px; }
+  .tag {
+    margin-top: 32px; padding-left: 0.26em;
+    font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-weight: 600; font-size: 25px; letter-spacing: 0.26em; line-height: 1;
+    color: #0c6b52; text-transform: uppercase; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <svg class="ticks" viewBox="0 0 1500 1000" aria-hidden="true">
+      <g stroke="#c7bba3" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M68 56v24M56 68h24"/>
+        <path d="M1432 56v24M1420 68h24"/>
+        <path d="M68 920v24M56 932h24"/>
+        <path d="M1432 920v24M1420 932h24"/>
+      </g>
+    </svg>
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="16" cy="16" r="2.6" fill="#b45309"/>
+      <path d="M16 16 L26.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <div class="word">OSS Hiring Radar</div>
+    <div class="rule"></div>
+    <div class="tag">Starter issues &middot; LA &amp; Orange County</div>
+  </div>
+</body>
+</html>

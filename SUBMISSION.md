@@ -138,9 +138,9 @@ JavaScript (ES modules), HTML, CSS, Node.js, Open Agentic Web reference agent ru
 
 ### Try it out
 
-- Live site: `<your deployed URL once GitHub Pages is on>`
+- Live site: https://annguyen0410.github.io/OSS-Hiring-Rader/
 - GitHub repo: https://github.com/Annguyen0410/OSS-Hiring-Rader
-- Video: `<your video URL>`
+- Video: https://youtu.be/bVenTXykcQ8
 
 ## 5. Demo video script (target: 2 minutes 50 seconds)
 
@@ -167,7 +167,10 @@ Video tips:
 
 - [ ] GitHub repo is public and shows the full folder (index.html, runtime, data, tests, README, LICENSE, report.html).
 - [ ] Live URL works in a private window (GitHub Pages step finished; check `.well-known/nsdeploy.json` returns JSON).
-- [ ] README live link and video link updated.
+- [x] README live link and video link updated.
 - [ ] Demo video is ≤ 3:00 and embedding is on.
+- [ ] Thumbnail: upload `thumbnail.png` (1500×1000, 3:2) on the Devpost Project overview page.
+- [ ] Additional info: optional upload `OSS-Hiring-Radar-judge-brief.pdf` (one-page judge brief).
+- [ ] Sponsor / Special Prizes: leave **Best Use of Deployxa** unchecked (the site is on GitHub Pages, not Deployxa).
 - [ ] Devpost project page filled: name, tagline, what it does, how built, tools used, track, repo, live link, video.
 - [ ] Submitted before 26 Dec 2026, 5:00 PM EST (27 Dec, 05:00 giờ Việt Nam).
