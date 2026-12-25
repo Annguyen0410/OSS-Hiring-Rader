@@ -42,7 +42,7 @@ export class AssistantMount {
       AssistantMount.engine = booted.engine;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "The assistant needs your AI provider key. Add it in AI model settings below. You can still browse the match list without a key."
+        ? "The assistant needs an AI provider key. Open AI model settings below, pick a free-tier provider such as Google AI Studio, paste your key and select Save and start. You can still browse the match list without a key."
         : "Assistant connected to this page. Ask a question below, or use a suggested question above.";
       if (!needsKey) {
         AssistantMount.greet();

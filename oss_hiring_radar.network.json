@@ -11,7 +11,7 @@
     ]
   },
   "llm_config": {
-    "model_name": "alibaba/qwen3.8-flash"
+    "model_name": "models/gemini-3.5-flash-lite"
   },
   "max_steps": 12,
   "cruse": {

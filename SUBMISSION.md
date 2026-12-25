@@ -59,13 +59,19 @@ Drag the whole `GenHack` folder onto Netlify Drop. `_headers` adds CORS headers 
 
 ## 3. Before you record: set up the chat
 
-The site is free to browse without a key, but the chat needs an LLM key that **you** enter in the browser:
+The site is free to browse without a key, but the chat needs an LLM key that **you** enter in the browser. Google AI Studio has a free tier and is the default provider:
 
 1. Open the live site (or `http://127.0.0.1:8080/` if you run `node serve.mjs`).
 2. Scroll to **Ask the Radar** and open **⚙ AI model settings** below the chat panel.
-3. Pick **OpenRouter** (free models available) or **Otari**, paste the key, and save.
-4. Send one test message: `Which companies have Python starter issues?`
-5. Keep the key off screen while recording. Do not show the settings panel with the key visible.
+3. Select **Google AI Studio** (free tier) to open its key page, sign in, and create a key. Its keys start with `AIza` or `AQ.`. Paste the key into the API key field. The panel fills in `https://generativelanguage.googleapis.com/v1beta/openai` and `models/gemini-3.8-flash`.
+4. Recommended for recording: before you save, open **Advanced settings (optional)** and change Model from `models/gemini-3.8-flash` to `models/gemini-3.5-flash-lite`. It answers in a few seconds and has its own free quota. The free tier of `models/gemini-3.8-flash` allows 20 requests per day per project, and the model is often busy.
+5. Select **Save and start**. The page reloads with your key saved in this browser only.
+6. Send one test message: `Which companies have Python starter issues?`
+7. If the provider still says the model is busy or that the limit is reached, wait a minute, or pick another model from the list (for example `models/gemini-3.1-flash-lite`) under Advanced settings, then select **Save and start** again.
+8. Keep the key off screen while recording. Do not show the settings panel with the key visible.
+9. After testing on your own computer, select **Delete setup** under Advanced settings and close the tab. The runtime keeps saved setups in the browser, and on localhost it also mirrors them to a local cookie for 180 days.
+
+Other providers in the panel: **Groq** (free tier), **OpenRouter** (Connect with OpenRouter uses a free model), **Otari**, **OpenAI** and **Anthropic** (billing may be required). Google AI Studio is the provider tested with a real key for this submission.
 
 ## 4. Devpost copy
 
@@ -90,7 +96,7 @@ OSS Hiring Radar is a static website with a two-agent network that runs in the b
 - **Ask the Radar:** the front agent (`radar_guide`) uses six typed site actions: read the snapshot overview and top-10 shortlist, search companies by stack, drive time, company size and starter-issue count, list labeled starter issues, find self-serve repos for bug hunting, and compute a rule-based 7-day contribution plan. For outreach drafts it calls `outreach_coach`, a specialist with no tools that writes short GitHub issue comments, bug reports, pull request descriptions or recruiter notes from fixed templates, with bracketed placeholders and rules like "contribute first, ask about jobs later".
 - **Browse without a key:** the Explore section is a working directory. Its filters call the same `showMatches()` function as the agent's `website_show_matches` action, so a request like "show me TypeScript companies within 40 minutes on the page" changes the visible list and issue rows.
 - **Computed plan:** the 7-day plan comes from snapshot records, not from the model. Each refusal comes back as a plain reason. The agent cannot apply to jobs, send emails, post comments or open pull requests; when asked, it says so and offers the match list, GitHub links, the plan and the research dossier.
-- **Free and private:** hosting is free. Browsing needs no API key. Chat uses the visitor's own key (OpenRouter free models or Otari), stored in the browser tab and sent only to the chosen provider. There are no accounts, no backend and no tracking.
+- **Free and private:** hosting is free. Browsing needs no API key. Chat uses the visitor's own key; Google AI Studio (default, free tier) is tested, and the settings panel also lists Groq, OpenRouter free models, Otari, OpenAI and Anthropic. The key stays in the browser and is sent only to the chosen provider. There are no accounts, no backend and no tracking.
 
 ### How we built it
 
@@ -98,7 +104,7 @@ OSS Hiring Radar is a static website with a two-agent network that runs in the b
 - **One set of rules:** `radar-core.js` holds the data logic and refusals; `radar-app.js` holds the page object and DOM-safe rendering (createElement and textContent only); `site-actions.js` registers six actions that wrap those page methods. The visible form and the agent call the same functions.
 - **Agent network:** `oss_hiring_radar.hocon` defines `radar_guide` and the `outreach_coach` specialist, with grounding rules, site limits and CRUSE presentation rules. `agent-manifest.json` lists the six local-only agent tools and keeps the peer policy closed. A build script produces the network JSON, MCP descriptors, bridge page and `.well-known` files.
 - **Runtime:** the unchanged reference browser runtime from the Open Agentic Web `agentify-website` skill (Apache-2.0): chat UI, BYOK settings, MCP bridge and tool sandbox. The site's own code is plain ES modules with no dependencies.
-- **Verification:** 11 `node:test` integration tests drive the real runtime, the real page code and a scripted model: network validation, manifest and action wiring, schema refusal, company/issue/repo filters, plan determinism and fallbacks, page DOM state, form and reset behaviour, focus safety, call budget and specialist delegation. They make no LLM calls.
+- **Verification:** 11 `node:test` integration tests drive the real runtime, the real page code and a scripted model: network validation, manifest and action wiring, schema refusal, company/issue/repo filters, plan determinism and fallbacks, page DOM state, form and reset behaviour, focus safety, call budget and specialist delegation. They make no LLM calls. During development the same runtime and network also ran on a real Google AI Studio key with `models/gemini-3.8-flash` and `models/gemini-3.5-flash-lite`: the guide called the site tools, returned snapshot issues, built the computed 7-day plan and delegated an outreach draft to `outreach_coach`. The Open Agentic Web conformance check (`check_site.mjs`) passes on the local site; its optional real-model request is skipped when no key is set, and when `CONFORMANCE_GEMINI_API_KEY` is set it always uses `models/gemini-3.8-flash`.
 
 ### Challenges we ran into
 
@@ -144,7 +150,7 @@ Record the **deployed** site in a clean browser window at about 1280 px wide. Ke
 | --- | --- | --- |
 | 0:00–0:15 | Landing page, hero and stat panel | "This is OSS Hiring Radar. It matches new grads to open-source starter issues at tech companies in Los Angeles and Orange County. The data is a snapshot of 75 employers, 4,273 repos and 250 labeled issues." |
 | 0:15–0:35 | Scroll to Explore. Set Stack = TypeScript, drive = 40, click Show matches. Cards, counts and the issue note change. | "The directory works without a key. I filter by TypeScript and a 40-minute drive from Anaheim. The issue list says no labeled starter issues match in the 2026-12-21 snapshot, so it does not make one up." |
-| 0:35–0:55 | Scroll to Ask the Radar. The key was saved before recording; keep the settings closed. Click the chip "Kotlin + Java: which 3 starter issues first?", then press Enter (or click Send). | "The chat runs a two-agent network in this tab with my own free AI key. The guide has six typed tools. I ask which three starter issues to try first for Kotlin and Java within 45 minutes." |
+| 0:35–0:55 | Scroll to Ask the Radar. The key was saved before recording; keep the settings closed. Click the chip "Kotlin + Java: which 3 starter issues first?", then press Enter (or click Send). | "The chat runs a two-agent network in this tab with my own free Google AI Studio key. The guide has six typed tools. I ask which three starter issues to try first for Kotlin and Java within 45 minutes." |
 | 0:55–1:20 | Agent reply lists issues. Then type `Build me a 7-day plan for Kotlin within 45 minutes, 5 hours this week.` and press Enter. Show the plan. | "It lists real labeled issues from the snapshot. Then I ask for a plan. The plan is computed in code: companies within 45 minutes, a primary issue, a backup, and seven days with links and minutes." |
 | 1:20–1:40 | Click the chip "Show TypeScript companies within 40 min" and press Enter. Let the agent call the page tool. Scroll to the directory. | "The write action only changes what the page shows. The list is now filtered to TypeScript within 40 minutes. I can reset it with one click." |
 | 1:40–2:10 | Click the chip "Draft a GitHub comment to claim an issue" and press Enter. Scroll the draft. | "For outreach, the guide calls a second agent, the outreach coach, which has no tools. It drafts a short comment with placeholders for details only I know. It never mentions hiring in an issue or pull request. I send it myself." |
@@ -154,7 +160,7 @@ Record the **deployed** site in a clean browser window at about 1280 px wide. Ke
 Video tips:
 - A suggested-question chip fills the chat box and focuses it; press Enter or click Send to send it.
 - YouTube: set visibility to **Public** or **Unlisted**, then in Video details → Show more → **Embedding: on**.
-- Before recording, open the Netlify/GitHub Pages link once with your key configured and test the exact prompts. Clear the chat with "New chat" so the recording starts clean.
+- Before recording, open the Netlify/GitHub Pages link once with your key configured and test the exact prompts. Use `models/gemini-3.5-flash-lite` as the Model (see section 3): it replies in a few seconds and has its own free daily quota. If a reply says the model is busy, click the chip again or type the message again, then press Enter to retry. Clear the chat with "New chat" so the recording starts clean.
 - Keep it under 3:00; 2:50 is the target.
 
 ## 6. Final checklist

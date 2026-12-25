@@ -207,7 +207,10 @@ test("OSS Hiring Radar network, actions and page", async (t) => {
     assert.equal(loaded.manifest.peer_policy.mode, "closed");
     assert.deepEqual(loaded.manifest.allowed_peers, []);
     assert.equal(loaded.manifest.llm_router.mock, false);
-    assert.ok(loaded.manifest.llm_router.base_url.startsWith("https://api."));
+    // Google AI Studio is the default router: it has a free tier and works from a browser.
+    assert.equal(loaded.manifest.llm_router.base_url, "https://generativelanguage.googleapis.com/v1beta/openai");
+    assert.equal(loaded.manifest.llm_router.byok_router, loaded.manifest.llm_router.base_url);
+    assert.equal(loaded.config.llm_config.model_name, "models/gemini-3.5-flash-lite");
     assert.equal(loaded.manifest.deployment.mode, "static");
     assert.deepEqual(loaded.config.metadata.sample_queries, loaded.manifest.networks[0].sample_queries);
     assert.ok(loaded.manifest.networks[0].sample_queries.length >= 4);
@@ -908,6 +911,9 @@ test("OSS Hiring Radar network, actions and page", async (t) => {
     assert.ok(!AssistantMount.GREETING.includes("TODO"), "GREETING in site.js is not filled in.");
     assert.ok(AssistantMount.GREETING.length > 60);
     assert.deepEqual(AssistantMount.DIALOGS, {});
+    assert.ok(indexHtml.includes("Google AI Studio"), "index.html should name the free Google AI Studio key.");
+    assert.ok(indexHtml.includes("Save and start"), "index.html should tell visitors to select Save and start.");
+    assert.ok(indexHtml.includes("models/gemini-3.5-flash-lite"), "index.html should name the faster fallback model.");
     // The first suggested question is the network's first sample query, so the chip and
     // the manifest can never drift apart.
     const loaded = await RadarTest.load();

@@ -20,9 +20,11 @@
         ]
     },
 
-    # Default model on hosted Otari, the default router in agent-manifest.json.
+    # Default model on Google AI Studio (free tier), the default router in agent-manifest.json.
+    # The settings panel fills models/gemini-3.8-flash for a Google AI Studio key; agents use
+    # this faster model when the visitor leaves the Model field empty.
     "llm_config": {
-        "model_name": "alibaba/qwen3.8-flash"
+        "model_name": "models/gemini-3.5-flash-lite"
     },
 
     # Maximum model/tool round trips per agent invocation.

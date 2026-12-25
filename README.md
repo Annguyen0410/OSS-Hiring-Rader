@@ -9,7 +9,7 @@ Built for **GenHacks 2026**, track: **AI, Agentic Systems, Cybersecurity, and De
 - **Live demo:** add your deployed URL here after publishing (see [SUBMISSION.md](SUBMISSION.md))
 - **Demo video:** add your video URL after recording (script in [SUBMISSION.md](SUBMISSION.md))
 - **Full research dossier (Tiếng Việt):** [report.html](report.html)
-- **Cost to run:** $0. Static hosting is free and browsing needs no API key. Chat uses the visitor's own LLM key (OpenRouter free models work; Otari is the default router).
+- **Cost to run:** $0. Static hosting is free and browsing needs no API key. Chat uses the visitor's own LLM key: Google AI Studio (default, free tier) is tested; the settings panel also lists Groq (free tier), OpenRouter (free models), Otari, OpenAI and Anthropic.
 
 ## What it does
 
@@ -30,7 +30,7 @@ data/radar-data.js           generated ES module with the snapshot (no fetch, no
 site-actions.js              registers the six website actions with the runtime
 site.js                      AssistantMount: boots the runtime, greeting, quick questions
 oss_hiring_radar.hocon       source of the two-agent network (built to .network.json)
-agent-manifest.json          manifest: network, router, six local-only agent tools
+agent-manifest.json          manifest: network, default router (Google AI Studio), six local-only agent tools
 runtime/                     reference browser runtime (unchanged, Apache-2.0)
 report.html                  original research dossier (Tiếng Việt)
 tests/radar.test.mjs         11 integration tests: registry, schema, page DOM, agent runs
@@ -81,12 +81,25 @@ node serve.mjs
 # OSS Hiring Radar preview: http://127.0.0.1:8080/
 ```
 
-Open the URL. Browsing and the filter directory work immediately. To chat, open **AI model settings** in the assistant, pick a provider (for example OpenRouter with a free model, or Otari), and paste your own key. The key is stored in the browser tab only.
+Open the URL. Browsing and the filter directory work immediately. To chat:
+
+1. Open **⚙ AI model settings** in the assistant.
+2. Select **Google AI Studio** (free tier) to open its key page, create a key, and paste it into the API key field. The panel fills in `https://generativelanguage.googleapis.com/v1beta/openai` and `models/gemini-3.8-flash`. The panel also lists **Groq** (free tier), **OpenRouter** (Connect with OpenRouter uses a free model), **Otari**, **OpenAI** and **Anthropic**.
+3. Select **Save and start**. The page reloads with your key saved in this browser.
+4. For recording, or if the provider says the model is busy or has reached its limit, open **Advanced settings (optional)**, set Model to `models/gemini-3.5-flash-lite` (it replies in a few seconds and has its own free quota), and select **Save and start** again. The free tier of `models/gemini-3.8-flash` allows 20 requests per day per project, and the model is often busy. The network's own default model, used when the Model field is empty, is `models/gemini-3.5-flash-lite`.
+
+The key stays in this browser and is sent only to the provider you chose. On `localhost` and `127.0.0.1` the runtime also mirrors saved setups to a local cookie for 180 days; after testing, select **Delete setup** under Advanced settings and close the tab.
 
 Run the tests (real runtime + real page code + a scripted model, no LLM calls):
 
 ```bash
 node --test tests/radar.test.mjs
+```
+
+Run the Open Agentic Web conformance check (Chrome needed). With a Google AI Studio key in `CONFORMANCE_GEMINI_API_KEY` it also makes one real model request to `models/gemini-3.8-flash`; without the variable it skips that request and still reports PASS. The check's real request uses that model, not the lite fallback: if the model is busy or its free daily quota is used up, run the command without the variable or retry after the daily reset:
+
+```bash
+CONFORMANCE_GEMINI_API_KEY="<your Gemini key>" node <path-to-agentify-website>/conformance/check_site.mjs http://127.0.0.1:8080/ --local-site --chrome "<path-to-chrome>"
 ```
 
 Rebuild the data module after changing the snapshot:

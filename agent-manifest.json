@@ -20,9 +20,9 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
     "mock": false,
-    "byok_router": "https://api.otari.ai/api/v1"
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
   },
   "allowed_peers": [],
   "peer_policy": {

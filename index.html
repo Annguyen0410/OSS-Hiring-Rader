@@ -46,7 +46,7 @@
             <a class="btn btn-primary" href="#assistant">Ask the Radar</a>
             <a class="btn btn-ghost" href="#explore">Browse without a key</a>
           </div>
-          <p class="hero-note">Free to use. Browsing works without a key. Your AI key stays in your browser.</p>
+          <p class="hero-note">Free to use. Browsing works without a key. The chat uses your own AI key, kept in this browser.</p>
         </div>
         <div class="hero-panel" aria-label="Snapshot at a glance">
           <p class="panel-label">Snapshot · 21 Dec 2026 · origin Anaheim, CA</p>
@@ -72,7 +72,7 @@
           <button type="button" class="chip" id="quick-q3" data-question="I write Python and want to find a bug myself instead of a labeled issue. Which repos should I look at?">Python repos where I can hunt for a bug</button>
           <button type="button" class="chip" id="quick-q4" data-question="Write a short GitHub comment to claim a starter issue at Netflix.">Draft a GitHub comment to claim an issue</button>
         </div>
-        <p class="assistant-note">Your messages and the page data an action reads go to the LLM provider you choose in <strong>AI model settings</strong>. Connect OpenRouter (free models are available) or paste an Otari key. The key stays in this browser and is sent only to that provider.</p>
+        <p class="assistant-note">To chat, open <strong>⚙ AI model settings</strong> below. Pick <strong>Google AI Studio</strong> or <strong>Groq</strong> (both have a free tier), create a key in the new tab, paste it, and select <strong>Save and start</strong>. The panel also lists OpenRouter (free models), Otari, OpenAI and Anthropic. If a model is busy or out of free requests, pick another model under Advanced settings (for example <code>models/gemini-3.5-flash-lite</code>). The key stays in this browser and is sent only to the provider you pick.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse the matches below.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -172,7 +172,7 @@
           <article class="how-card">
             <span class="how-step">3</span>
             <h3>Runs on your key, in your tab</h3>
-            <p>The agent runtime is the reference browser runtime of the Open Agentic Web spec (Apache-2.0). It follows plain function calling to the OpenAI-compatible provider you choose. Your key lives in this browser only.</p>
+            <p>The agent runtime is the reference browser runtime of the Open Agentic Web spec (Apache-2.0). It follows plain function calling to an OpenAI-compatible provider you choose, such as Google AI Studio on its free tier. Your key lives in this browser only.</p>
           </article>
         </div>
 
