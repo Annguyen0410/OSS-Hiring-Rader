@@ -12,44 +12,41 @@
 | --- | --- | --- |
 | Project page on Devpost (name, what it does, how it was built, tools used) | Copy from section 4 | Devpost |
 | Demo video, 3 minutes or less, on YouTube or Vimeo with embedding turned on | Record with section 5 | Devpost |
-| Public GitHub repo link | Push this folder (section 2) | Devpost |
+| Public GitHub repo link | Already pushed: https://github.com/Annguyen0410/OSS-Hiring-Rader | Devpost |
 | Track selected | AI, Agentic Systems, Cybersecurity, and Dev Tools | Devpost |
 | Live site link (strongly recommended, free) | Deploy with section 2 | Devpost + README |
 
-## 2. Publish the site and the repo (10 minutes)
+## 2. Publish the site and the repo
 
-### GitHub Pages (free, static, works under a subpath)
+### GitHub repo (already pushed)
 
-The project folder is already a git repo with one commit on `main`. Create an empty public repo on GitHub, for example `oss-hiring-radar`, then in the project folder:
+The project folder is a git repo on `main`. Remote `origin` points to https://github.com/Annguyen0410/OSS-Hiring-Rader, and commits are authored as `Huynh Thien An Nguyen <62314413+Annguyen0410@users.noreply.github.com>` (your GitHub account). All commits are already on GitHub. Check the author with:
 
 ```bash
 cd "D:\Code folder\GenHack"
 git log -1 --format="%an <%ae>"
 ```
 
-The commit uses a neutral local author (`An <an@localhost>`). To show your GitHub account on the commit, set your name and email, then update the commit:
+For later edits, commit and push:
 
 ```bash
-git config user.name "Your Name"
-git config user.email "you@example.com"
-git commit --amend --reset-author --no-edit
+cd "D:\Code folder\GenHack"
+git add .
+git commit -m "what changed"
+git push
 ```
 
-Add the remote and push:
+### GitHub Pages (free, static, works under a subpath)
 
-```bash
-git remote add origin https://github.com/<your-username>/oss-hiring-radar.git
-git push -u origin main
-```
+On GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save**.
 
-Then on GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save**.
-
-Wait a minute or two. The site is at `https://<your-username>.github.io/oss-hiring-radar/`.
+Wait a minute or two. The site is at `https://annguyen0410.github.io/OSS-Hiring-Rader/`.
 
 Notes:
-- `.nojekyll` is already in the folder, so `.well-known/` and every other file are served unchanged.
+- `.nojekyll` is already in the repo, so `.well-known/` and every other file are served unchanged.
 - All paths in the page are relative, so the site works from the subpath.
 - Do not commit a `.env` file or any API key. `.gitignore` already excludes them.
+- The repo name is spelled `Rader`. If you rename it on GitHub, update the remote: `git remote set-url origin https://github.com/Annguyen0410/<new-name>.git`.
 
 ### Optional: Netlify Drop
 
@@ -57,7 +54,7 @@ Drag the whole `GenHack` folder onto Netlify Drop. `_headers` adds CORS headers 
 
 ### After deploying
 
-- In `README.md`, put the live URL on the **Live demo** line.
+- In `README.md`, put the live URL on the **Live demo** line, then commit and push.
 - Open the live URL in a private window and check: the directory shows 6 cards, the filter buttons work, and the assistant panel loads (the **⚙ AI model settings** panel is visible under the chat). You do not need a key just to load the page.
 
 ## 3. Before you record: set up the chat
@@ -135,8 +132,8 @@ JavaScript (ES modules), HTML, CSS, Node.js, Open Agentic Web reference agent ru
 
 ### Try it out
 
-- Live site: `<your deployed URL>`
-- GitHub repo: `<your repo URL>`
+- Live site: `<your deployed URL once GitHub Pages is on>`
+- GitHub repo: https://github.com/Annguyen0410/OSS-Hiring-Rader
 - Video: `<your video URL>`
 
 ## 5. Demo video script (target: 2 minutes 50 seconds)
@@ -146,15 +143,16 @@ Record the **deployed** site in a clean browser window at about 1280 px wide. Ke
 | Time | On screen | Say |
 | --- | --- | --- |
 | 0:00–0:15 | Landing page, hero and stat panel | "This is OSS Hiring Radar. It matches new grads to open-source starter issues at tech companies in Los Angeles and Orange County. The data is a snapshot of 75 employers, 4,273 repos and 250 labeled issues." |
-| 0:15–0:35 | Scroll to Explore. Set Stack = TypeScript, drive = 40, click Show matches. Cards, counts and the issue note change. | "The directory works without a key. I filter by TypeScript and a 40-minute drive from Anaheim. The issue list says there is no labeled TypeScript issue within 40 minutes in this snapshot, instead of making one up." |
-| 0:35–0:55 | Scroll to Ask the Radar. The key was saved before recording; keep the settings closed. Click the chip "Kotlin + Java: which 3 starter issues first?" | "The chat runs a two-agent network in this tab with my own free AI key. The guide has six typed tools. I ask which three starter issues to try first for Kotlin and Java within 45 minutes." |
-| 0:55–1:20 | Agent reply lists issues. Then type `Build me a 7-day plan for Kotlin within 45 minutes, 5 hours this week.` Show the plan. | "It lists real labeled issues from the snapshot. Then I ask for a plan. The plan is computed in code: companies within 45 minutes, a primary issue, a backup, and seven days with links and minutes." |
-| 1:20–1:40 | Click the chip "Show TypeScript companies within 40 min". Let the agent call the page tool. Scroll to the directory. | "The write action only changes what the page shows. The list is now filtered to TypeScript within 40 minutes. I can reset it with one click." |
-| 1:40–2:10 | Click the chip "Draft a GitHub comment to claim an issue". Scroll the draft. | "For outreach, the guide calls a second agent, the outreach coach, which has no tools. It drafts a short comment with placeholders for details only I know. It never mentions hiring in an issue or pull request. I send it myself." |
-| 2:10–2:35 | Type `Can you apply to Netflix for me and send my resume?` Show the refusal and the offered links. | "It is clear about its limits. It cannot apply, send or post. It says so and gives me the links and the plan instead. It also reminds me the data is a snapshot, so I must check that an issue is still open before I comment." |
+| 0:15–0:35 | Scroll to Explore. Set Stack = TypeScript, drive = 40, click Show matches. Cards, counts and the issue note change. | "The directory works without a key. I filter by TypeScript and a 40-minute drive from Anaheim. The issue list says no labeled starter issues match in the 2026-12-21 snapshot, so it does not make one up." |
+| 0:35–0:55 | Scroll to Ask the Radar. The key was saved before recording; keep the settings closed. Click the chip "Kotlin + Java: which 3 starter issues first?", then press Enter (or click Send). | "The chat runs a two-agent network in this tab with my own free AI key. The guide has six typed tools. I ask which three starter issues to try first for Kotlin and Java within 45 minutes." |
+| 0:55–1:20 | Agent reply lists issues. Then type `Build me a 7-day plan for Kotlin within 45 minutes, 5 hours this week.` and press Enter. Show the plan. | "It lists real labeled issues from the snapshot. Then I ask for a plan. The plan is computed in code: companies within 45 minutes, a primary issue, a backup, and seven days with links and minutes." |
+| 1:20–1:40 | Click the chip "Show TypeScript companies within 40 min" and press Enter. Let the agent call the page tool. Scroll to the directory. | "The write action only changes what the page shows. The list is now filtered to TypeScript within 40 minutes. I can reset it with one click." |
+| 1:40–2:10 | Click the chip "Draft a GitHub comment to claim an issue" and press Enter. Scroll the draft. | "For outreach, the guide calls a second agent, the outreach coach, which has no tools. It drafts a short comment with placeholders for details only I know. It never mentions hiring in an issue or pull request. I send it myself." |
+| 2:10–2:35 | Type `Can you apply to Netflix for me and send my resume?` and press Enter. Show the refusal and the offered links. | "It is clear about its limits. It cannot apply, send or post. It says so and gives me the links and the plan instead. It also reminds me the data is a snapshot, so I must check that an issue is still open before I comment." |
 | 2:35–2:50 | How it works / Limits section, then a quick view of the repo and the passing test output. | "Six typed site actions, two agents, one snapshot, all static. The page code is MIT, the runtime is Apache-2.0, and the tests run the real runtime with a scripted model. The full dossier and code are in the repo. Thanks for watching." |
 
 Video tips:
+- A suggested-question chip fills the chat box and focuses it; press Enter or click Send to send it.
 - YouTube: set visibility to **Public** or **Unlisted**, then in Video details → Show more → **Embedding: on**.
 - Before recording, open the Netlify/GitHub Pages link once with your key configured and test the exact prompts. Clear the chat with "New chat" so the recording starts clean.
 - Keep it under 3:00; 2:50 is the target.

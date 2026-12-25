@@ -106,7 +106,7 @@ node <path-to-agentify-website>/scripts/build_network.mjs oss_hiring_radar.hocon
 
 Everything is static: no build step and no environment variables.
 
-- **GitHub Pages (recommended, free):** push this folder to a public GitHub repo, then Settings → Pages → Deploy from a branch → `main` / `/ (root)`. `.nojekyll` is included so `.well-known/` is served as-is. The site works under a subpath such as `https://<user>.github.io/<repo>/`.
+- **GitHub Pages (recommended, free):** the repo is already on GitHub at `Annguyen0410/OSS-Hiring-Rader`; enable Pages under Settings → Pages → Deploy from a branch → `main` / `/ (root)`. `.nojekyll` is included so `.well-known/` is served as-is. The site works under a subpath such as `https://annguyen0410.github.io/OSS-Hiring-Rader/`.
 - **Netlify Drop:** drag this folder onto Netlify Drop. `_headers` adds CORS for the manifest, network and `.well-known` files.
 - **Any static host:** upload the whole folder; keep the file names and folder structure.
 
