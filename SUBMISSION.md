@@ -170,7 +170,7 @@ Video tips:
 - [x] README live link and video link updated.
 - [ ] Demo video is ≤ 3:00 and embedding is on.
 - [ ] Thumbnail: upload `thumbnail.png` (1500×1000, 3:2) on the Devpost Project overview page.
-- [ ] Additional info: optional upload `OSS-Hiring-Radar-judge-brief.pdf` (one-page judge brief).
+- [ ] Additional info: upload ONE optional file: `OSS-Hiring-Radar-judge-brief.pdf` (one-page judge brief) or `OSS-Hiring-Radar.zip` (whole folder, without `.git`; already contains the PDF and `thumbnail.png`). Rebuild the zip with `python scripts/make_zip.py` after any edit.
 - [ ] Sponsor / Special Prizes: leave **Best Use of Deployxa** unchecked (the site is on GitHub Pages, not Deployxa).
 - [ ] Devpost project page filled: name, tagline, what it does, how built, tools used, track, repo, live link, video.
 - [ ] Submitted before 26 Dec 2026, 5:00 PM EST (27 Dec, 05:00 giờ Việt Nam).
